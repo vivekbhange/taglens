@@ -2,16 +2,17 @@
 @import '@fontsource/courier-prime/latin-400.css';
 @import '@fontsource/courier-prime/latin-700.css';
 
-/* White paper, blue-black ink. Kraft only on tags; stamp inks carry meaning. */
+/* Warm paper and ink, shared with the other tools by Vivek Bhange. Kraft only on tags; stamp inks carry meaning. */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f5f6f8;
-  --paper-3: #eceef2;
-  --ink: #14181f;
-  --ink-2: #464e5c;
-  --muted: #6b7280;
-  --rule: #e3e6eb;
-  --rule-2: #cfd4db;
+  --paper: #f7f5f0;
+  --surface: #ffffff;
+  --paper-2: #efece4;
+  --paper-3: #e7e3d8;
+  --ink: #17171a;
+  --ink-2: #45454d;
+  --muted: #6b6a70;
+  --rule: #e2ded3;
+  --rule-2: #cfcabd;
   --kraft: #d9b77f;
   --kraft-dark: #b8935a;
   --kraft-ink: #33230e;
@@ -29,7 +30,14 @@
   --k-ai: #e0247a;
   --k-aiParams: #e0247a;
   --k-other: #77808a;
-  --sans: 'Roboto Variable', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Roboto Variable', Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --display: 'Roboto Variable', Roboto, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  /* Names the shared layer uses. */
+  --bg: var(--paper); --bg-2: var(--paper-2); --line: var(--rule); --line-2: var(--rule-2);
+  --accent: #5b59e0; --accent-hover: #4c46cc; --accent-ink: #ffffff; --accent-soft: #e8edff;
+  --radius: 18px; --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(30 25 10 / .06), 0 8px 24px -12px rgb(30 25 10 / .18);
+  --step--1: .875rem; --step-1: clamp(1.2rem, 1.1rem + .4vw, 1.4rem);
   --type: 'Courier Prime', 'Courier New', monospace;
   color-scheme: light;
 }
@@ -45,10 +53,10 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--sans); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--stamp-blue); }
-h1, h2, h3 { margin: 0 0 0.45em; text-wrap: balance; }
+h1, h2, h3 { margin: 0 0 0.45em; text-wrap: balance; font-family: var(--display); }
 h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: 1; font-weight: 800; letter-spacing: -0.028em; }
 h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.15; font-weight: 750; letter-spacing: -0.02em; }
 h3 { font-size: 1.1rem; line-height: 1.3; font-weight: 700; }
@@ -63,7 +71,8 @@ code { font-family: var(--type); font-size: 0.92em; background: var(--paper-3); 
 /* ---------- header + menus ---------- */
 .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); view-transition-name: site-head; }
 .site-head .wrap { display: flex; align-items: center; gap: 20px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; margin-right: auto; }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 1.15rem/1 var(--display); letter-spacing: -0.02em; text-decoration: none; }
+.brand-wrap { margin-right: auto; }
 .brand svg { width: 28px; height: 28px; }
 .nav { display: flex; align-items: center; gap: 4px; }
 .nav > a, .nav > button {
@@ -171,3 +180,105 @@ code { font-family: var(--type); font-size: 0.92em; background: var(--paper-3); 
 
 /* "More free tools" row: solid colours instead of opacity, so the small text meets WCAG contrast in both themes. */
 .more-tools h2, .more-tools a span { opacity: 1; color: var(--ink-2); }
+
+/* === suite:start: shared by every tool by Vivek Bhange. Generated from one source; change it there. === */
+/* TagLens keeps its own header layout; the rules below only add the byline, switcher and footer list. */
+/* Type: nothing in the interface is set below 14px, headings balance, running text avoids one-word last lines. */
+:root { --step--1: clamp(.875rem, .85rem + .1vw, .9375rem); }
+h1, h2, h3 { text-wrap: balance; }
+h1 { letter-spacing: -.02em; }
+p, li, dd, summary, figcaption { text-wrap: pretty; }
+.page-head .lede { color: var(--ink-2); max-width: 56ch; }
+
+/* Header: the tool's own name, then who made it, then a switcher to every other tool. */
+.head-row { min-width: 0; }
+.brand-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.brand { white-space: nowrap; }
+.brand svg { flex: none; }
+.brand .short { display: none; }
+.byline { font: 500 var(--step--1)/1 var(--sans); color: var(--muted); text-decoration: none; white-space: nowrap; padding-left: 14px; border-left: 1px solid var(--line-2); }
+.byline:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .byline { display: none; } }
+@media (max-width: 480px) {
+  .brand:has(.short) .full { display: none; }
+  .brand .short { display: inline; }
+  .head-row { gap: 8px; }
+  /* The brand already links home, so the header's own home link can go when space is short. */
+  .nav > a[href="/"] { display: none; }
+}
+.suite-btn, .nav > button.suite-btn { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--ink-2); cursor: pointer; flex: none; }
+.nav > button.suite-btn svg { width: 18px; height: 18px; rotate: none; }
+.suite-btn:hover, .suite-btn:has(+ :popover-open) { background: var(--bg-2); color: var(--ink); }
+.suite-menu {
+  margin: 0; position: fixed; inset: 62px 12px auto auto; width: min(100vw - 24px, 620px); max-height: calc(100dvh - 76px); overflow: auto;
+  padding: 6px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); box-shadow: var(--shadow);
+}
+.suite-menu:not(:popover-open) { display: none; }
+.suite-menu h2 { margin: 10px 12px 6px; font: 600 var(--step--1)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+.suite-menu .suite-list { display: grid; gap: 0; }
+@media (min-width: 640px) { .suite-menu .suite-list { grid-template-columns: 1fr 1fr; } }
+.suite-menu .suite-list a { padding: 8px 12px; line-height: 1.3; border-radius: var(--radius-sm); }
+.suite-menu .suite-list a:hover { background: var(--bg-2); }
+
+/* The list of tools, used in the switcher and the footer. Each tool keeps its own colour as a small square. */
+.suite-list { list-style: none; margin: 0; padding: 0; }
+.suite-list a { display: grid; grid-template-columns: 10px 1fr; column-gap: 12px; align-items: baseline; color: var(--ink); text-decoration: none; }
+.suite-list a::before { content: ''; grid-row: span 2; align-self: start; margin-top: .4em; width: 10px; height: 10px; border-radius: 3px; background: var(--dot, var(--ink-2)); }
+.suite-list b { font: 650 1rem/1.3 var(--display); letter-spacing: -.01em; }
+.suite-list span { color: var(--ink-2); font-size: var(--step--1); line-height: 1.4; }
+.suite-list a:hover b { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.suite-list [aria-current] b::after { content: ' · this site'; font: 500 var(--step--1) var(--sans); color: var(--muted); }
+.suite-list .suite-all a::before { background: none; border: 1.5px solid var(--ink-2); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .suite-list a::before { background: var(--dot-d, var(--ink-2)); } }
+:root[data-theme="dark"] .suite-list a::before { background: var(--dot-d, var(--ink-2)); }
+.suite-list .suite-all a::before { background: none !important; }
+
+.more-tools h2 { max-width: none; font: 650 var(--step-1)/1.2 var(--display); color: var(--ink); opacity: 1; letter-spacing: -.01em; text-transform: none; margin: 0 0 18px; }
+.more-tools h2 a { display: inline; color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.more-tools .suite-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px 28px; }
+.more-tools .suite-list a { padding: 0; background: none; border: 0; }
+.more-tools .suite-list b { text-decoration: none; }
+.more-tools .suite-list span { opacity: 1; }
+
+/* Hub lists: an index, not a wall of boxes. Rows share hairlines, so a short last row reads as the end of a list. */
+.grid-tools { gap: 0 32px; border-top: 1px solid var(--line); }
+.grid-tools > li { border-bottom: 1px solid var(--line); }
+.grid-tools a { padding: 16px 4px 16px 0; background: none; border: 0; border-radius: 0; box-shadow: none; align-items: center; column-gap: 14px; }
+.grid-tools a:hover { transform: none; background: none; }
+.grid-tools a:hover b { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.grid-tools .ico { width: 38px; height: 38px; border-radius: 10px; }
+.grid-tools b { letter-spacing: -.01em; }
+.grid-tools small { color: var(--ink-2); font-size: var(--step--1); }
+.group-title { font: 650 var(--step-1)/1.2 var(--display) !important; text-transform: none !important; letter-spacing: -.01em !important; color: var(--ink) !important; margin: 44px 0 12px !important; }
+.menu h2 { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--ink-2); }
+.size-chips a { font-size: var(--step--1); min-height: 38px; padding: 6px 14px; }
+
+/* Editor toolbars on small screens: one row that scrolls sideways instead of four rows that push the editor down. */
+@property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@media (max-width: 760px) {
+  .toolbar { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .35) transparent; }
+  .toolbar .tb-group { flex-wrap: nowrap; flex: none; }
+}
+.type-tabs { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+@supports (animation-timeline: scroll()) {
+  @media (max-width: 760px) { .toolbar { --fade-size: 2.5rem; } }
+  .type-tabs { --fade-size: 2.5rem; }
+  .toolbar, .type-tabs {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation: suite-fade-start linear both, suite-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--fade-size, 0px), calc(100% - var(--fade-size, 0px)) 100%;
+  }
+}
+@keyframes suite-fade-start { to { --fade-start: var(--fade-size, 0px); } }
+@keyframes suite-fade-end { from { --fade-end: var(--fade-size, 0px); } }
+
+@media (forced-colors: active) {
+  .suite-list a::before { forced-color-adjust: none; border: 1px solid CanvasText; }
+  .suite-menu { border-color: CanvasText; }
+}
+/* === suite:end === */
