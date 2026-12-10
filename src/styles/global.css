@@ -168,3 +168,6 @@ code { font-family: var(--type); font-size: 0.92em; background: var(--paper-3); 
 .tool-intro p { max-width: 70ch; color: var(--ink-2); }
 @media (max-width: 880px) { .stage { padding-top: 16px !important; } .stage-grid { gap: 14px !important; } .droptag-body { min-height: 200px !important; } }
 
+
+/* "More free tools" row: solid colours instead of opacity, so the small text meets WCAG contrast in both themes. */
+.more-tools h2, .more-tools a span { opacity: 1; color: var(--ink-2); }
