@@ -2,12 +2,21 @@
 import Guide from '../../layouts/Guide.astro';
 ---
 <Guide
-  title="Photoshop Generative Fill and the AI label on Instagram | TagLens"
-  description="Used Generative Fill once and now Instagram says “AI info”? Photoshop records generative edits in Content Credentials. Here is which tools do it, what the file says, and how to check."
-  h1="Photoshop Generative Fill and the “AI info” label"
-  updated="2026-11-21"
+  title="Photoshop Content Credentials: preview before export, and the AI label | TagLens"
+  description="See what Photoshop’s Content Credentials will say before you export, which edits mark a photo as AI, and why Instagram then shows “AI info”. Check the file free."
+  h1="Photoshop Content Credentials: preview them before export, and the “AI info” label"
+  updated="2026-12-11"
 >
   <p>Photoshop and Lightroom are the most common reason a real photo ends up with an AI label. When you use a generative feature, Adobe records it in the file’s <a href="/guides/what-is-c2pa-content-credentials/">Content Credentials</a>, and platforms like Instagram, Facebook, TikTok and LinkedIn read that record.</p>
+
+  <h2 id="preview">How to see your Content Credentials before exporting</h2>
+  <p>Photoshop can show you exactly what it will attach before the file leaves your computer. There are two places to look.</p>
+  <ol>
+    <li><strong>The Content Credentials panel.</strong> Open <strong>Window → Content Credentials</strong> and switch to the <strong>Preview</strong> tab. It lists what will be attached: the producer name, connected accounts if you added any, and the edits and activity Photoshop recorded, including any generative AI step.</li>
+    <li><strong>The Export As dialog.</strong> Choose <strong>File → Export → Export As</strong>. The Content Credentials options sit in the lower right. Click <strong>Preview</strong> to see how the credentials will look for this exact file. You can also pick <strong>Attach to file</strong>, <strong>Publish to Content Credentials cloud</strong>, or <strong>None</strong>.</li>
+  </ol>
+  <p>Credentials are attached only to JPG and PNG exports. The option that is selected by default comes from <strong>Preferences → History &amp; Content Credentials</strong>. Adobe still labels parts of this as beta, so the names can move a little between versions.</p>
+  <p>Choosing <strong>None</strong> leaves the credentials out of the export, but if you used Generative Fill or another Firefly feature, Adobe may still write an AI declaration into the file’s metadata. The only way to be sure what you are sharing is to check the exported file itself: drop it into <a href="/">TagLens</a> and it shows every field a platform can read, without uploading anything.</p>
 
   <h2>Which features add the declaration</h2>
   <ul>

@@ -103,8 +103,8 @@ export const TOOLS = [
   {
     slug: 'c2pa-checker', group: 'check', kind: 'c2pa', name: 'Content Credentials checker',
     short: 'Read and verify C2PA credentials locally: tool, edits, signer.',
-    title: 'C2PA checker: read Content Credentials without uploading | TagLens',
-    description: 'Read and verify C2PA Content Credentials in your browser: the tool that made the file, every recorded edit, ingredients, signer and whether the signature still checks out.',
+    title: 'C2PA checker and viewer: verify Content Credentials free | TagLens',
+    description: 'Free C2PA checker: view and verify Content Credentials in your browser, with the tool that made the file, every recorded edit, the signer and whether it still verifies.',
     h1: 'Check Content Credentials (C2PA)',
     intro: 'Content Credentials are a signed history inside a file. TagLens reads them with the official open-source C2PA library compiled to run in your browser, so you can verify a file without sending it anywhere.',
     preset: { focus: 'credentials', clean: ALL },
@@ -127,7 +127,7 @@ export const TOOLS = [
   {
     slug: 'ai-watermark-check', group: 'learn', kind: 'c2pa', name: 'AI watermark check',
     short: 'What file data can show, and what invisible watermarks hide.',
-    title: 'AI watermark checker: metadata vs SynthID and invisible marks | TagLens',
+    title: 'AI watermark detector and checker: metadata vs SynthID | TagLens',
     description: 'Check the metadata side of AI watermarking (C2PA, IPTC) and learn what invisible watermarks like Google SynthID are, why no metadata tool can read them, and where to check.',
     h1: 'Check for AI watermarks',
     intro: 'There are two kinds of AI marking. Metadata (Content Credentials and the IPTC AI field) sits beside the image and TagLens reads it here. Invisible watermarks such as Google SynthID are woven into the pixels and can only be read by their owner’s detector.',

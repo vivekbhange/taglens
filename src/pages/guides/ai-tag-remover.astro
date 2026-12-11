@@ -2,10 +2,10 @@
 import Guide from '../../layouts/Guide.astro';
 ---
 <Guide
-  title="AI tag remover: can you remove the “AI info” label? | TagLens"
-  description="Looking for an AI tag remover? Here is what actually puts the “AI info” label on a photo, why stripping metadata does not reliably remove it, and what you can safely remove instead."
-  h1="AI tag remover: what actually removes the “AI info” label, and what doesn’t"
-  updated="2026-11-22"
+  title="Remove AI label from a photo or video: what AI tag removers can do | TagLens"
+  description="Want to remove the AI label on Instagram or TikTok? What puts the “AI info” tag on a photo or video, why AI tag removers can’t promise to clear it, and what is safe to remove."
+  h1="How to remove an AI label: what AI tag removers can and can’t do"
+  updated="2026-12-11"
 >
   <p>If you searched for an <strong>AI tag remover</strong>, you probably have a photo or video that Instagram, Facebook, TikTok or LinkedIn marked as AI, and you want the label gone. Before you upload your file to a “remover” site, it helps to know where the tag comes from, because most of those tools only deal with one of the three causes.</p>
 
@@ -50,6 +50,12 @@ import Guide from '../../layouts/Guide.astro';
   <p>No. Metadata can be removed, but invisible watermarks and platform detection cannot be undone by any file tool, so no remover can promise the label will not appear.</p>
   <h3>Does a screenshot remove the AI label?</h3>
   <p>A screenshot drops most metadata, but pixel watermarks such as SynthID survive it, and platforms can still detect or ask you to disclose AI.</p>
+  <h3>Can I remove the AI label on TikTok?</h3>
+  <p>If you turned on TikTok’s AI-generated toggle yourself, you can edit the post settings. If TikTok added the label because the file carried Content Credentials, it stays on that post; check the file before you upload next time, and redo AI edits you don’t want declared.</p>
+  <h3>Can I remove the AI label from a video?</h3>
+  <p>The same rules apply as for photos: a video can carry Content Credentials and the platform reads them on upload. Exporting from an editor that doesn’t copy them across drops the metadata, but platforms also ask you to disclose realistic AI video, and may label it anyway.</p>
+  <h3>Can I take the “AI info” label off an Instagram post?</h3>
+  <p>Not once Meta has added it from the file. You can only change what you post: check the file first, and if an AI edit was small, redo it with a non-generative tool and export again.</p>
   <h3>Does TagLens remove AI tags?</h3>
   <p>No. TagLens shows you which tag is in the file and why a platform labels it, and removes private data like GPS. It keeps AI disclosure by default.</p>
 </Guide>

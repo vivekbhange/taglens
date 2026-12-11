@@ -38,12 +38,16 @@ export const PLATFORMS = [
   },
   {
     slug: 'linkedin', name: 'LinkedIn',
-    title: 'What is the “CR” icon on LinkedIn images? | TagLens',
-    description: 'LinkedIn shows a small CR icon on images with Content Credentials. Clicking it reveals the source, including any AI tool. Check what your image will show.',
-    h1: 'The “CR” icon on LinkedIn',
+    title: 'LinkedIn Content Credentials: what the “CR” icon means | TagLens',
+    description: 'LinkedIn shows a small CR icon on images and videos with Content Credentials. See what it means, what people see when they click it, and check your file first.',
+    h1: 'LinkedIn Content Credentials and the “CR” icon',
     points: [
-      ['What it shows', 'Images with C2PA Content Credentials get a small CR icon in the corner.'],
-      ['What people see on click', 'The source app and, if declared, that AI was used to make or edit the image.'],
+      ['What CR means', 'CR stands for Content Credentials, the C2PA standard. LinkedIn shows the icon in the corner of images and videos that carry a signed credential.'],
+      ['What people see on click', 'The credential details: the app that made or edited the file, when the credential was issued, and whether AI was used to create or edit it.'],
+      ['Where it comes from', 'LinkedIn does not add the credential itself. It reads one already in the file, for example from Photoshop, Firefly, ChatGPT images or a camera that signs its photos.'],
+      ['Why it is on your post', 'If an app you used attached Content Credentials, LinkedIn shows the icon. Check your file here before you post to see what it carries.'],
+      ['How to avoid it', 'Export without Content Credentials (in Photoshop, choose None in Export As) or use an edit that does not attach them. TagLens shows whether the export still has any.'],
+      ['Ads', 'For sponsored single-image and video ads, the icon shows only on media uploaded with credentials.'],
     ],
   },
   {
